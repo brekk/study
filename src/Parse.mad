@@ -6,8 +6,6 @@ import String from "String"
 import Test from "Test"
 import Wish from "Wish"
 
-
-
 TestError = Test.Error
 assessParser :: (Show a, Eq a) => Parse.Parser a -> String -> a -> Wish Test.AssertionError {}
 export assessParser = (parser, toParse, expected) => pipe(

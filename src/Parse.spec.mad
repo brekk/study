@@ -3,8 +3,6 @@ import String from "String"
 
 import { testParseFile, testParser } from "@/Parse"
 
-
-
 type Greeting = Greeting(String)
 hi :: P.Parser Greeting
 hi = do {

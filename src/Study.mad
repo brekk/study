@@ -2,8 +2,6 @@ import Term from "Terminal"
 import Test from "Test"
 import Wish from "Wish"
 
-
-
 // alias Grade a = Wish Test.TestResult a
 _printer :: Show a => a -> String
 _printer = pipe(
@@ -25,7 +23,7 @@ export printReport = (name, i) => pipe(
 //   -> Grade a
 _createTestWithPrinter = (printer, name, fn, i, o) => Test.test(
   printer(name, i),
-  () => Test.assertEquals(o, fn(i)),
+  () => Test.assertEquals(fn(i), o),
 )
 // reportWithPrinter :: (Eq a, Eq b, Show a, Show b) => Printer a
 //   -> (a -> b)
@@ -38,6 +36,8 @@ export reportWithPrinter = (printer, fn, name, io) => map(
 )
 // report :: (Show a, Show b, Eq a, Eq b) => (a -> b) -> String -> List #[a, b] -> List (Grade a)
 export report = reportWithPrinter(printReport)
+export buddyWithFormat = (combine, fn, root, sub) => report(fn, combine(root, sub))
+export buddy = buddyWithFormat((a, b) => a ++ " - " ++ b)
 // _templateTestWithPrinter :: (Show a, Show b, Eq a, Eq b) => Printer a
 //   -> (b -> c)
 //   -> String

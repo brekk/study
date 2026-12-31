@@ -6,8 +6,6 @@ import Wish from "Wish"
 import Chief from "@/Cli"
 import Study from "@/Study"
 
-
-
 MADLIB_HELP = `
 Usage: madlib COMMAND
   madlib@0.27.1
@@ -30,7 +28,7 @@ Available commands:
   format                   format code
   lsp                      start language server
   config                   read informations about the current installation`
-  ++ "\n"
+++ "\n"
 dropDetails = pipe(
   String.split("\n"),
   List.drop(7),

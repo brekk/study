@@ -1,8 +1,6 @@
 import List from "List"
 import String from "String"
 
-
-
 repeatChar :: Char -> Integer -> String
 export repeatChar = (x, amount) => pipe(
   List.repeat(x),

@@ -4,6 +4,7 @@ import { powerpoint } from "@/Cli"
 import {
   asyncFail,
   asyncReport,
+  buddy,
   caseN2,
   caseN3,
   caseN4,
@@ -14,8 +15,6 @@ import {
   report,
   reportAsync,
 } from "@/Study"
-
-
 
 septenary = (a, b, c, d, e, f, g) => ((((c + d) * e) + b) + g + f) / a
 report(caseN7(septenary), "function with 7 args", [#[#[1, 2, 3, 4, 5, 6, 7], 50]])
@@ -36,3 +35,20 @@ multiFail = Wish.mapRej((x) => x * 2)
 asyncFail(multiFail, "asynchronous fail", [#[Wish.bad(5), 10]])
 failAsync(multiFail, "asynchronous fail", [#[Wish.bad(5), 10]])
 powerpoint("echo", "test an executable", [#[["echo"], "echo\n"], #[["gecko"], "gecko\n"]])
+testTernary = buddy(caseN3(ternary), "ternary")
+// same as the ternary case above, but with an additional "ternary - "
+testTernary("function with 3 args", [#[#[1, 2, 3], 5]])
+testTernary("infinity case", [#[#[0, 2, 3], 1 / 0]])
+
+// uncomment this if you want to see how it fails 
+// testTernary("format failure case", [#[#[0, 2, 3], 44]])
+/*
+× ternary - format failure case
+  ↳ #[0, 2, 3]
+  expected:
+    44
+  actual:
+    Infinity
+*/
+// previously the order of the values was reversed,
+// and this meant that the expected value was always wrong
