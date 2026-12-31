@@ -3,7 +3,7 @@
 Idiomatic table-driven `#[input, output]` test harnesses for Madlib!
 
 [![Madlib Project Badge](https://img.shields.io/badge/madlib-purple?logo=github&logoSize=auto)](//github.com/madlib-lang/madlib) <!-- $MADLIB.projectBadge -->
-[![study v0.2.4](https://img.shields.io/badge/v0.2.4-purple?label=version)](//github.com/brekk/study) <!-- $MADLIB.json.version -->
+[![study v0.3.0](https://img.shields.io/badge/v0.3.0-purple?label=version)](//github.com/brekk/study) <!-- $MADLIB.json.version -->
 
 ---
 
